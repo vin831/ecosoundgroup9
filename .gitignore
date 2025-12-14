@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+assets/css/style.css
+
+# Logs
+*.log
+
+# Environment files
+.env
+config_google.php
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+    "name": "ecosound/monitor",
+    "description": "EcoSound AI Monitor Application",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "EcoSound\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "EcoSound Team",
+            "email": "support@ecosound.com"
+        }
+    ],
+    "require": {
+        "google/apiclient": "2.12"
+    }
+}

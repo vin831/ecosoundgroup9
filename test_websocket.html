@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+    <button onclick="connectWebSocket()">Connect to WebSocket</button>
+    <div id="status"></div>
+    <div id="messages"></div>
+
+    <script>
+        let ws;
+
+        function connectWebSocket() {
+            const statusDiv = document.getElementById('status');
+            const messagesDiv = document.getElementById('messages');
+            
+            try {
+                ws = new WebSocket('ws://localhost:8765');
+                
+                ws.onopen = function(event) {
+                    statusDiv.innerHTML = '<p style="color: green;">Connected to WebSocket server!</p>';
+                    messagesDiv.innerHTML += '<p>WebSocket connection opened</p>';
+                };
+                
+                ws.onmessage = function(event) {
+                    messagesDiv.innerHTML += '<p>Received: ' + event.data + '</p>';
+                };
+                
+                ws.onerror = function(error) {
+                    statusDiv.innerHTML = '<p style="color: red;">WebSocket error: ' + error + '</p>';
+                    messagesDiv.innerHTML += '<p>Error: ' + error + '</p>';
+                };
+                
+                ws.onclose = function(event) {
+                    statusDiv.innerHTML = '<p style="color: orange;">WebSocket connection closed</p>';
+                    messagesDiv.innerHTML += '<p>Connection closed</p>';
+                };
+                
+            } catch (error) {
+                statusDiv.innerHTML = '<p style="color: red;">Failed to create WebSocket: ' + error + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

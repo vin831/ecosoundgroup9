@@ -1,0 +1,3 @@
+@echo off
+echo Watching for CSS changes...
+npx tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch

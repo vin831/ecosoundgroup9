@@ -1,0 +1,21 @@
+{
+  "name": "ecosound-ai-monitor",
+  "version": "1.0.0",
+  "description": "EcoSound AI Monitor - Environmental protection system using audio-based AI",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css",
+    "watch-css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --watch"
+  },
+  "keywords": [
+    "environmental-monitoring",
+    "ai",
+    "audio-processing",
+    "forest-protection"
+  ],
+  "author": "EcoSound Team",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.18"
+  }
+}

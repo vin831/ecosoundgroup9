@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteBase /Ecosound/
+
+# Redirect API calls to the correct location
+RewriteRule ^api/(.*)$ api/$1 [L]

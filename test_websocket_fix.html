@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket Connection Test</title>
+</head>
+<body>
+    <h1>WebSocket Connection Test</h1>
+    <button onclick="connectWebSocket()">Connect to WebSocket</button>
+    <button onclick="disconnectWebSocket()" id="disconnectBtn" disabled>Disconnect</button>
+    <div id="status"></div>
+    <div id="messages"></div>
+
+    <script>
+        let ws;
+
+        function connectWebSocket() {
+            const statusDiv = document.getElementById('status');
+            const messagesDiv = document.getElementById('messages');
+            const disconnectBtn = document.getElementById('disconnectBtn');
+            
+            try {
+                ws = new WebSocket('ws://localhost:8765');
+                
+                ws.onopen = function(event) {
+                    statusDiv.innerHTML = '<p style="color: green;">Connected to WebSocket server!</p>';
+                    messagesDiv.innerHTML += '<p>WebSocket connection opened</p>';
+                    disconnectBtn.disabled = false;
+                    
+                    // Send start monitoring message
+                    ws.send(JSON.stringify({type: 'start_monitoring'}));
+                };
+                
+                ws.onmessage = function(event) {
+                    messagesDiv.innerHTML += '<p>Received: ' + event.data + '</p>';
+                };
+                
+                ws.onerror = function(error) {
+                    statusDiv.innerHTML = '<p style="color: red;">WebSocket error: ' + error + '</p>';
+                    messagesDiv.innerHTML += '<p>Error: ' + error + '</p>';
+                };
+                
+                ws.onclose = function(event) {
+                    statusDiv.innerHTML = '<p style="color: orange;">WebSocket connection closed</p>';
+                    messagesDiv.innerHTML += '<p>Connection closed</p>';
+                    disconnectBtn.disabled = true;
+                };
+                
+            } catch (error) {
+                statusDiv.innerHTML = '<p style="color: red;">Failed to create WebSocket: ' + error + '</p>';
+            }
+        }
+        
+        function disconnectWebSocket() {
+            if (ws) {
+                ws.send(JSON.stringify({type: 'stop_monitoring'}));
+                ws.close();
+                document.getElementById('disconnectBtn').disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
